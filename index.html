@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 미션</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+    :root {
+      --primary: #FF7043;
+      --primary-shadow: #E64A19;
+      --secondary: #42A5F5;
+      --secondary-shadow: #1E88E5;
+      --success: #66BB6A;
+      --success-shadow: #43A047;
+      --bg: #FFF9C4;
+      --card: #ffffff;
+      --text-main: #3E2723;
+      --radius: 20px;
+    }
+
+    body {
+      font-family: 'Jua', sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+      min-height: 100vh;
+    }
+
+    .header-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: var(--primary);
+      text-shadow: 2px 2px 0px var(--primary-shadow), -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 30px;
+      box-shadow: 0 10px 0px rgba(0, 0, 0, 0.1);
+      border: 4px solid #FFF59D;
+      box-sizing: border-box;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 15px;
+      border-radius: 15px;
+      border: 3px solid #E0E0E0;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.2rem;
+      outline: none;
+      min-width: 0;
+    }
+
+    input:focus {
+      border-color: var(--secondary);
+    }
+
+    button {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      padding: 10px 20px;
+      transition: transform 0.1s;
+    }
+
+    button:active {
+      transform: translateY(4px);
+      box-shadow: none !important;
+    }
+
+    .add-btn {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 5px 0 var(--secondary-shadow);
+      min-width: 80px;
+    }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      margin-top: 10px;
+      background: #F5F5F5;
+      border-radius: 15px;
+      font-size: 1.3rem;
+      border: 2px solid transparent;
+    }
+
+    .task.done {
+      background: #E8F5E9;
+      border-color: var(--success);
+      color: #4CAF50;
+      text-decoration: line-through;
+    }
+
+    .actions button {
+      padding: 5px 10px;
+      font-size: 1rem;
+      margin-left: 5px;
+      border-radius: 10px;
+    }
+
+    .edit-btn {
+      background: #FFCA28;
+      color: #fff;
+      box-shadow: 0 4px 0 #FFB300;
+    }
+
+    .del-btn {
+      background: #EF5350;
+      color: #fff;
+      box-shadow: 0 4px 0 #E53935;
+    }
+
+    .status-board {
+      margin-top: 20px;
+      background: #E3F2FD;
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      border: 3px solid #BBDEFB;
+    }
+
+    .status-board span {
+      font-size: 1.5rem;
+      margin: 0 10px;
+    }
+
+    .character {
+      font-size: 5rem;
+      margin-top: 10px;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .shop {
+      margin-top: 20px;
+      padding: 20px;
+      background: #FFF3E0;
+      border-radius: 20px;
+      border: 3px solid #FFE0B2;
+      text-align: center;
+    }
+
+    .shop h3 {
+      font-size: 1.5rem;
+      margin: 0 0 10px 0;
+      color: #E65100;
+    }
+
+    .shop button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px;
+      font-size: 1.2rem;
+    }
+
+    .buy-btn {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 5px 0 var(--success-shadow);
+    }
+
+    .use-btn {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 5px 0 var(--secondary-shadow);
+    }
+
+    .refund-btn {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 5px 0 var(--primary-shadow);
+    }
+
+    .calendar-section {
+      margin-top: 20px;
+      background: white;
+      border-radius: 20px;
+      padding: 15px;
+      border: 3px solid #EEEEEE;
+    }
+
+    .month-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .month-nav h3 {
+      font-size: 1.5rem;
+      margin: 0;
+      color: var(--secondary);
+    }
+
+    .month-nav button {
+      background: #F5F5F5;
+      box-shadow: 0 4px 0 #E0E0E0;
+      color: #333;
+      padding: 5px 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .day {
+      padding: 10px 5px;
+      border-radius: 10px;
+      background: #FAFAFA;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      min-height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .day.header {
+      background: none;
+      color: #9E9E9E;
+    }
+
+    .good {
+      background: #C8E6C9;
+      color: #2E7D32;
+    }
+
+    .bad {
+      background: #FFCDD2;
+      color: #C62828;
+    }
+
+    .today {
+      border: 3px solid var(--primary);
+    }
+
+    .sticker-container {
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .sticker {
+      font-size: 50px;
+      display: none;
+      animation: pop 0.5s;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+      }
+
+      50% {
+        transform: scale(1.3);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header-container">
+    <h1>✨ 오늘의 미션 ✨</h1>
+  </div>
+
+  <div class="container">
+    <div class="input-group">
+      <input id="taskInput" placeholder="새로운 미션 추가!" onkeypress="if(event.key==='Enter')addTask()" />
+      <button class="add-btn" onclick="addTask()">➕ 추가</button>
+    </div>
+
+    <div id="taskList"></div>
+
+    <div class="sticker-container">
+      <div class="sticker" id="sticker">🌟 최고야! 🌟</div>
+    </div>
+
+    <div class="status-board">
+      <div>
+        <span>💰 <span id="coin">0</span></span>
+        <span>🏆 Lv.<span id="level">1</span></span>
+        <span>🔥 <span id="streak">0</span>일</span>
+      </div>
+      <div class="character" id="character">🐣</div>
+      <div style="font-size: 1.2rem; color: #555; margin-top: 5px;" id="progressText"></div>
+    </div>
+
+    <div class="shop">
+      <h3>🛒 미션 상점 🛒</h3>
+      <p style="font-size: 1.3rem; margin: 5px 0;">🎮 남은 게임 시간: <span id="gameTime"
+          style="color:red; font-size:1.5rem;">0</span>분</p>
+      <button class="buy-btn" onclick="buyGameTime()">🪙 10코인 ➜ ⏱️ 20분 교환</button>
+      <button class="use-btn" onclick="useGameTime()">▶️ 20분 사용하기</button>
+      <button class="refund-btn" onclick="refundGameTime()">↩️ 게임 시간 환불 (10코인)</button>
+    </div>
+
+    <div class="calendar-section">
+      <div class="month-nav">
+        <button onclick="prevMonth()">◀</button>
+        <h3 id="monthTitle">📅</h3>
+        <button onclick="nextMonth()">▶</button>
+      </div>
+      <div class="grid" id="calendar"></div>
+    </div>
+  </div>
+
+  <script>
+    const defaultTasks = ["리틀팍스 녹음숙제", "리틀팍스 영상 보기", "디딤돌 수학", "기적의 계산법", "빠작 국어", "한자"];
+    let tasks = JSON.parse(localStorage.getItem('tasks')) || defaultTasks.map(t => ({ text: t, done: false }));
+    let history = JSON.parse(localStorage.getItem('history')) || {};
+    let coin = Number(localStorage.getItem('coin')) || 0;
+    let level = Number(localStorage.getItem('level')) || 1;
+    let streak = Number(localStorage.getItem('streak')) || 0;
+    let gameTime = Number(localStorage.getItem('gameTime')) || 0;
+    let lastDate = localStorage.getItem('lastDate');
+    let rewardLog = JSON.parse(localStorage.getItem('rewardLog')) || {};
+
+    let currentViewDate = new Date();
+
+    function localDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = (date.getMonth() + 1).toString().padStart(2, '0');
+      const d = date.getDate().toString().padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function checkReset() {
+      const today = localDateKey();
+      if (lastDate !== today) {
+        tasks = tasks.map(t => ({ ...t, done: false }));
+        lastDate = today;
+        save();
+      }
+    }
+
+    function save() {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      localStorage.setItem('history', JSON.stringify(history));
+      localStorage.setItem('coin', coin);
+      localStorage.setItem('level', level);
+      localStorage.setItem('streak', streak);
+      localStorage.setItem('gameTime', gameTime);
+      localStorage.setItem('lastDate', lastDate);
+      localStorage.setItem('rewardLog', JSON.stringify(rewardLog));
+    }
+
+    function addTask() {
+      const v = document.getElementById('taskInput').value.trim();
+      if (!v) return;
+      tasks.push({ text: v, done: false });
+      document.getElementById('taskInput').value = '';
+      render();
+    }
+
+    function toggleTask(i) { tasks[i].done = !tasks[i].done; render(); }
+    function deleteTask(i) { tasks.splice(i, 1); render(); }
+    function editTask(i) { const n = prompt('수정할 내용을 써주세요! ✨', tasks[i].text); if (n) { tasks[i].text = n; render(); } }
+
+    function buyGameTime() {
+      if (coin >= 10) {
+        coin -= 10; gameTime += 20; render();
+      } else {
+        alert('엇! 코인이 부족해요! 🪙 미션을 더 완료해볼까요?');
+      }
+    }
+
+    function useGameTime() {
+      if (gameTime >= 20) {
+        gameTime -= 20; render();
+      } else {
+        alert('사용할 수 있는 게임 시간이 없어요! 🎮');
+      }
+    }
+
+    function refundGameTime() {
+      if (gameTime >= 20) {
+        gameTime -= 20; coin += 10; render();
+      } else {
+        alert('환불할 수 있는 시간이 부족해요! (최소 20분 필요) 😢');
+      }
+    }
+
+    function updateProgress() {
+      const done = tasks.filter(t => t.done).length;
+      const total = tasks.length;
+      document.getElementById('progressText').innerText = `오늘의 미션: ${done} / ${total} 개 완료!`;
+
+      const today = localDateKey();
+
+      if (total > 0 && done === total) {
+        document.getElementById('sticker').style.display = 'block';
+        if (!rewardLog[today]) {
+          streak++; coin += 10; rewardLog[today] = true;
+        }
+        history[today] = 1;
+        if (coin >= level * 50) { level++; }
+      } else {
+        document.getElementById('sticker').style.display = 'none';
+        if (rewardLog[today]) {
+          coin = Math.max(0, coin - 10); rewardLog[today] = false; streak = Math.max(0, streak - 1);
+        }
+        if (history[today] === 1) delete history[today];
+      }
+      save();
+    }
+
+    function renderGame() {
+      document.getElementById('coin').innerText = coin;
+      document.getElementById('level').innerText = level;
+      document.getElementById('streak').innerText = streak;
+      document.getElementById('gameTime').innerText = gameTime;
+
+      const char = document.getElementById('character');
+      if (level < 3) char.innerText = '🐣';
+      else if (level < 5) char.innerText = '🐥';
+      else if (level < 8) char.innerText = '🐓';
+      else if (level < 12) char.innerText = '🦅';
+      else char.innerText = '🐲';
+    }
+
+    function renderCalendar() {
+      const cal = document.getElementById('calendar');
+      cal.innerHTML = '';
+
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      days.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'day header'; div.innerText = d; cal.appendChild(div);
+      });
+
+      const year = currentViewDate.getFullYear();
+      const month = currentViewDate.getMonth();
+      const realToday = localDateKey();
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const last = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        cal.appendChild(document.createElement('div'));
+      }
+
+      for (let d = 1; d <= last; d++) {
+        const date = new Date(year, month, d);
+        const key = localDateKey(date);
+        const div = document.createElement('div');
+        div.className = 'day';
+
+        if (key === realToday) div.classList.add('today');
+
+        let icon = '';
+        if (history[key] === 1) { icon = '⭐'; div.classList.add('good'); }
+        else if (key < realToday) { icon = '❌'; div.classList.add('bad'); }
+
+        div.innerHTML = `${d}<br>${icon}`;
+        cal.appendChild(div);
+      }
+    }
+
+    function renderTitle() {
+      document.getElementById('monthTitle').innerText = `${currentViewDate.getFullYear()}년 ${currentViewDate.getMonth() + 1}월`;
+    }
+
+    function prevMonth() { currentViewDate.setMonth(currentViewDate.getMonth() - 1); renderCalendar(); renderTitle(); }
+    function nextMonth() { currentViewDate.setMonth(currentViewDate.getMonth() + 1); renderCalendar(); renderTitle(); }
+
+    function render() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const div = document.createElement('div');
+        div.className = 'task';
+        if (t.done) div.classList.add('done');
+
+        const span = document.createElement('div');
+        span.style.flex = '1';
+        span.style.cursor = 'pointer';
+        span.onclick = () => toggleTask(i);
+        span.innerText = t.text;
+
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        actions.innerHTML = `<button class="edit-btn" onclick="editTask(${i})">✏️</button><button class="del-btn" onclick="deleteTask(${i})">🗑️</button>`;
+
+        div.appendChild(span);
+        div.appendChild(actions);
+        list.appendChild(div);
+      });
+      updateProgress();
+      renderCalendar();
+      renderGame();
+      renderTitle();
+    }
+
+    checkReset();
+    render();
+  </script>
+</body>
+
+</html>
